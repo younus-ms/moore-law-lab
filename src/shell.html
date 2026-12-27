@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- العربية واتجاه RTL افتراضيًا؛ JavaScript يحدّثهما عند تغيير اللغة. -->
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Offline bilingual interactive lesson for Moore's Law, with verified processor data."><title>معمل قانون مور | Moore’s Law Lab</title><style>/* INLINE_CSS */</style></head>
+<body>
+<a class="skip" href="#main" data-i="skip">انتقل للمحتوى</a>
+<!-- شريط التنقّل ومفتاحا لغة الجلسة. عناصر data-i تُملأ من القاموس، وdata-a يترجم أوصاف الإتاحة. -->
+<header class="top"><div class="wrap top-inner"><a href="#main" class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#175a4e"/><path d="M8 26h22M11 24l5-4 5-4 6-6M26 10h2v4" fill="none" stroke="#d9f4d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="brand">معمل ICT</span></a><nav aria-label="Sections" data-a="nav"><a href="#explore" data-i="navExplore"></a><a href="#calc" data-i="navCalc"></a><a href="#learn" data-i="navLearn"></a><a href="#practice" data-i="navPractice"></a></nav><div class="language"><button type="button" id="to-ar" lang="ar">عربي</button><button type="button" id="to-en" lang="en">EN</button></div></div></header>
+<main id="main" class="wrap">
+<!-- مقدمة قصيرة تفصل عدد الترانزستورات عن سرعة البرنامج. -->
+<section class="hero"><div><p class="eyebrow" data-i="curriculum"></p><h1 data-i="title"></h1><p class="lede" data-i="intro"></p></div><div class="hero-fact"><span class="kicker" data-i="rule"></span><strong data-i="twice"></strong><span data-i="notSpeed"></span></div></section>
+<!-- لوحة استكشاف واحدة تتشارك السنة والبيانات بين مقياسَي الرسم. -->
+<section id="explore" class="panel" aria-labelledby="explore-title">
+ <div class="sec"><div><div class="kicker" data-i="step1"></div><h2 id="explore-title" data-i="explore"></h2><p data-i="exploreIntro"></p></div><label class="switch"><input id="baseline" type="checkbox" checked><span data-i="modelToggle"></span></label></div>
+ <!-- تقرير السنة: العدد المنشور له مصدر، وناتج النموذج له بطاقة منفصلة ملوّنة. -->
+ <div class="readout" id="year-readout" aria-live="polite"><div class="read-block"><span class="kicker" data-i="selectedYear"></span><strong id="shown-year" dir="ltr"></strong></div><div class="read-block"><span class="kicker" data-i="actual"></span><div id="actuals"></div></div><div class="read-block model-read" id="model-read"><span class="kicker" data-i="projection"></span><strong id="shown-model" dir="ltr"></strong><span class="soft" data-i="baselineText"></span></div></div>
+ <!-- المنزلق يصل لكل سنة من 1971 إلى سنة الجهاز. الأزرار تذهب للسنوات ذات العيّنات فقط. -->
+ <div class="slider-row"><button id="prev" type="button" data-i="prev"></button><div class="range" dir="ltr"><label class="sr" for="year" data-i="selectedYear"></label><input type="range" id="year" min="1971" max="2026" value="2006" step="1"><div class="range-ends"><span>1971</span><span id="end-year"></span></div></div><button id="next" type="button" data-i="next"></button></div>
+ <div class="jump-row"><label for="jump" data-i="jump"></label><select id="jump"></select></div>
+ <!-- منطقتا SVG يُملآن عند التشغيل؛ اتجاه السنوات في الرسوم LTR حتى في الصفحة العربية. -->
+ <div class="charts"><figure><h3 data-i="logTitle"></h3><p data-i="logDesc"></p><div id="logchart" class="plot" dir="ltr"></div></figure><figure><h3 data-i="linearTitle"></h3><p data-i="linearDesc"></p><div id="linearchart" class="plot" dir="ltr"></div></figure></div>
+ <div class="legend"><span><i class="dot"></i><span data-i="dies"></span></span><span><i class="diamond"></i><span data-i="pkg"></span></span><span id="model-legend"><i class="dash"></i><span data-i="projection"></span></span></div>
+ <p class="note" data-i="chartCaveat"></p>
+ <!-- بديل نصّي للرسم: القائمة تعرض كل الشرائح والسنة والقيمة والمصدر، ويمكن القفز منها إلى السنة. -->
+ <details id="dataset"><summary data-i="dataLabel"></summary><div id="data-rows" class="data-rows"></div></details>
+</section>
+<!-- الحاسبة: العدد في سنة، سنة بلوغ العدد، أو العدد عند البداية. الحقول غير اللازمة مخفية. -->
+<section id="calc" class="panel" aria-labelledby="calc-title">
+ <div class="sec"><div><div class="kicker" data-i="step2"></div><h2 id="calc-title" data-i="calc"></h2><p data-i="calcIntro"></p></div></div>
+ <!-- المعادلة الأولى ترفع 2 إلى عدد مرات التضاعف؛ المعادلة الثانية تسترجع الزمن من log₂(X/N₀). -->
+ <div class="formulas" dir="ltr"><code>N(t) = N₀ × 2<sup>(t − t₀) / d</sup></code><code>t = t₀ + d × log₂(X / N₀)</code></div>
+ <p class="soft" data-i="notation"></p>
+ <div class="calc-grid">
+ <label><span data-i="mode"></span><select id="mode"><option value="count" data-i="countMode"></option><option value="year" data-i="yearMode"></option><option value="start" data-i="startMode"></option></select></label>
+ <label><span data-i="startYear"></span><input id="startYear" type="text" inputmode="decimal" value="2020" dir="ltr"></label>
+ <label><span data-i="period"></span><input id="period" type="text" inputmode="decimal" value="2" dir="ltr"></label>
+ <label id="startCount-wrap"><span data-i="startCount"></span><input id="startCount" type="text" inputmode="decimal" value="16000000000" dir="ltr"></label>
+ <label id="targetYear-wrap"><span data-i="targetYear"></span><input id="targetYear" type="text" inputmode="decimal" value="2024" dir="ltr"></label>
+ <label id="targetCount-wrap" hidden><span data-i="targetCount"></span><input id="targetCount" type="text" inputmode="decimal" value="64000000000" dir="ltr"></label>
+ </div>
+ <!-- منطقة نتائج حيّة تعلن القيم والخطأ دون نقل تركيز لوحة المفاتيح. -->
+ <div class="calc-result" id="result" aria-live="polite"><span class="kicker" data-i="projection"></span><strong id="calc-out"></strong><span id="calc-work"></span></div>
+</section>
+<!-- المقارنة بين ثلاث فترات وبطاقات الفيزياء والهندسة. خيار استبعاد الحزم يؤثر على المقارنة فقط. -->
+<section id="learn" class="panel" aria-labelledby="learn-title"><div class="sec"><div><div class="kicker" data-i="step3"></div><h2 id="learn-title" data-i="learn"></h2><p data-i="learnIntro"></p></div></div><div class="era"><div class="sec"><div><h3 data-i="eraTitle"></h3><p data-i="eraIntro"></p></div><label class="switch"><input id="exclude-pkg" type="checkbox" checked><span data-i="excludePkg"></span></label></div><div class="era-results" id="era-results" aria-live="polite"></div><p class="soft" data-i="eraCaveat"></p><p class="soft era-method"><span data-i="eraMethod"></span> <a href="#dataset" id="era-sources" data-i="eraSources"></a></p></div><div id="lessons" class="lessons"></div></section>
+<!-- بطاقات تدريب تولّد من الأسئلة؛ كل سؤال له تحقق فوري وتلميح وحل. -->
+<section id="practice" class="panel" aria-labelledby="practice-title"><div class="sec"><div><div class="kicker" data-i="step4"></div><h2 id="practice-title" data-i="practice"></h2><p data-i="practiceIntro"></p></div></div><div id="questions" class="questions"></div></section>
+<!-- تفضيل اللغة للمرة القادمة على هذا المتصفح فقط، منفصل عن تغيير لغة الجلسة. -->
+<section class="panel settings" id="settings"><div class="sec"><div><h2 data-i="settings"></h2><p data-i="settingsIntro"></p></div><label><span class="sr" data-i="settings"></span><select id="default-lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select></label></div><p class="soft" id="storage-msg" role="status" hidden data-i="storageUnavailable"></p></section>
+<footer><p data-i="footer"></p></footer>
+</main><noscript>فعّل JavaScript لتشغيل المعمل. Enable JavaScript to run the lab.</noscript>
+<!-- build.py يضم ملفات CSS وJavaScript داخل HTML كي يعمل الملف وحده بلا تنزيلات. -->
+<script>/* INLINE_JS */</script>
+</body></html>

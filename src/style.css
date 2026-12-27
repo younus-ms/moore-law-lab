@@ -1,0 +1,71 @@
+/* ألوان وأبعاد الهوية ومتغيراتها في مكان واحد. Sand للخلفية وTeal للقيم المنشورة وAmber لتوقعات النموذج. */
+:root{--sand:#f4efec;--paper:#fff;--ink:#251f21;--sub:#585254;--rule:#e5dedb;--teal:#176450;--wash:#eff7f3;--amber:#94601d;--amber-wash:#fcf5e9;--red:#9e2432;color-scheme:light;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.48;font-synthesis:none}
+/* أساس الأحجام والأزرار والتركيز بلوحة المفاتيح. الخصائص المنطقية مثل padding-inline تدعم RTL وLTR. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:12px}
+body{margin:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.032em}
+html[lang=ar] h1,html[lang=ar] h2{letter-spacing:normal;line-height:1.23}
+p{color:var(--sub)}
+a{color:var(--teal);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,input:not([type=range],[type=checkbox]){min-height:44px}
+button,select,input:not([type=range],[type=checkbox]){border:1px solid var(--rule);border-radius:8px;background:white;padding:.52rem .76rem}
+button,select,summary{cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #24836a;outline-offset:3px}
+input[type=range],input[type=checkbox]{accent-color:var(--teal)}
+input[type=checkbox]{inline-size:17px;block-size:17px}
+.wrap{width:min(1260px,calc(100% - 48px));margin-inline:auto}
+/* الشريط الأعلى: العلامة والتنقّل وزرا اللغة، وتركيز واضح على لغة الجلسة النشطة. */
+.top{background:#fffcfa;border-block-end:1px solid var(--rule)}
+.top-inner,.brand,nav,.language,.legend,.legend>span,.switch,.jump-row{display:flex;align-items:center;gap:10px}.top-inner{min-height:69px;justify-content:space-between}.brand{font-weight:750;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav{gap:26px}
+nav>a{color:var(--sub);font-size:.9rem;text-decoration:none;font-weight:650}
+nav>a:hover{text-decoration:underline}
+.language{gap:4px;direction:ltr}.language button{font-size:.84rem;padding-inline:10px;min-width:44px}.language [aria-pressed=true]{background:#e1efe8;border-color:#b7d8cc;color:#134d40;font-weight:750}
+/* العنوان وقاعدة الدرس في عمودين واسعَين. أحجام clamp تتدرّج مع المقاس دون قص النص العربي. */
+.hero{display:grid;grid-template-columns:1.9fr 1fr;align-items:center;gap:30px;padding:30px 0 27px}.eyebrow,.kicker{font-size:.8rem;font-weight:750;color:var(--teal);letter-spacing:.035em}
+html[lang=ar] .kicker,html[lang=ar] .eyebrow{letter-spacing:0}
+h1{font-size:clamp(2.6rem,6vw,4.35rem);font-weight:730;margin:.22rem 0 .5rem}.lede{font-size:1.02rem;max-width:65ch}.hero-fact{border:1px solid #d3e4d9;background:var(--wash);padding:17px 20px;border-radius:12px;display:grid;gap:2px;color:var(--sub)}
+.hero-fact strong{font-size:1.5rem;color:var(--teal)}
+/* الألواح البيضاء وعناوينها ومبدّل التوقّع. بقية الأسطر ترسم شكل البطاقات ولوحتي المقارنة؛ JavaScript يحسب مواقع النقاط نفسها. */
+.panel{border:1px solid var(--rule);background:var(--paper);padding:clamp(14px,2.2vw,27px);border-radius:15px;margin-block-end:23px}.sec{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-block-end:15px}.sec p{margin-block-start:7px}.sec h2{font-size:clamp(1.55rem,3vw,2.1rem);margin-block-start:2px}.switch{border:1px solid var(--rule);border-radius:9px;min-height:44px;padding:7px 10px;font-size:.88rem;flex-shrink:0}/* لوحة السنة: ثلاث خانات مرنة، واللون يفصل المنشور عن نموذج التوقّع. */
+.readout{display:grid;grid-template-columns:.6fr 1.4fr 1fr;gap:9px}.read-block{background:var(--wash);border:1px solid #dce9e3;border-radius:10px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:0}.read-block strong{font-size:clamp(1.15rem,3vw,1.55rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--teal)}.read-block .chip-name{font-size:.9rem;font-weight:680;color:var(--ink)}.read-block .soft,.actual-row a{font-size:.82rem}.read-block .actual-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px}.read-block .actual-row+.actual-row{margin-block-start:3px;border-block-start:1px solid #dce9e3}.model-read{background:var(--amber-wash);border-color:#f0e4d1}.model-read .kicker,.model-read strong{color:var(--amber)}/* شبكة التنقل تضع المنزلق في المساحة المرنة، مع زرين وقيمتي طرف المحور. */
+.slider-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:10px 0}.slider-row button{font-size:.83rem}.range input{width:100%;height:22px;margin:3px 0 0}.range-ends{display:flex;justify-content:space-between;color:var(--sub);font-size:.72rem}.jump-row{margin-block:7px 13px;font-size:.88rem}.jump-row select{max-width:100%;min-width:0}/* الجدول هنا شبكة عرض؛ في الهاتف تصبح المجموعتان الواحدة أسفل الأخرى. */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.charts figure{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 12px 6px;min-width:0}.charts h3{font-size:1.07rem}.charts p{font-size:.84rem;margin:4px 0}/* SVG يستجيب للعرض. هذه القواعد تلوّن الشبكة والمحور والتوقّع والعينات دون التدخل في المعادلات. */
+.plot svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}.plot .axis{fill:#615757;font-size:12px}.plot .gridline{stroke:#eae5e2;stroke-width:1}.plot .axisline{stroke:#8e8582;stroke-width:1}.plot .cursor{stroke:#235a4f;stroke-width:1;stroke-dasharray:2 3}.plot .model{stroke:#b47a2f;stroke-width:2.4;stroke-dasharray:6 5;fill:none}.plot .model-point{fill:#ad6b1f;stroke:#fff;stroke-width:1.2}.plot .data{fill:var(--teal);stroke:#fff;stroke-width:1}.plot .package{fill:#fff;stroke:#176450;stroke-width:2}.plot .halo{fill:#cce7d9;stroke:var(--teal);stroke-width:1}.plot .x-current{fill:var(--teal);font-weight:750}
+.plot .tick-current-bg{fill:#deefe6}.plot .clickable{cursor:pointer}.plot .clickable:hover .data,.plot .clickable:hover .package,.plot .clickable:focus .data,.plot .clickable:focus .package{stroke:#102822;stroke-width:3}
+/* مفتاح الأشكال والألوان، قائمة المعالجات، الحاسبة ورسائل النتائج. النقاط والحقول لها بدائل نصية. */
+.legend{gap:9px 20px;flex-wrap:wrap;font-size:.83rem;margin:11px 0 8px}.legend>span{gap:7px}.legend i{display:inline-block;flex:none}/* الدائرة والماسة في المفتاح تطابقان هندسة رمزَي القالب المنفرد والحزمة. */
+.dot,.diamond{width:9px;height:9px;background:var(--teal);border-radius:50%}.diamond{border:2px solid var(--teal);border-radius:0;transform:rotate(45deg);background:white}.dash{width:23px;border-block-start:2px dashed #b47a2f}.note,.soft{font-size:.89rem;color:var(--sub)}
+.note{margin-block:8px 12px}
+details{border-block-start:1px solid var(--rule);padding-block-start:5px}
+summary{padding-block:10px;color:var(--teal);font-weight:700;min-height:44px}/* سجل المصادر يُعرض كبطاقات قابلة للقراءة دون الحاجة إلى استخدام الرسم. */
+.data-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.data-row{border:1px solid var(--rule);border-radius:9px;padding:8px;display:grid;gap:3px}.data-row button{text-align:start;font-weight:700}.data-row span,.data-row a{font-size:.84rem}/* تُقرأ المعادلات من اليسار لليمين. نسمح بالتفاف البطاقات في العرض الضيق. */
+.formulas{display:flex;flex-wrap:wrap;gap:8px 12px;margin-block:12px}.formulas code{background:var(--wash);border-radius:8px;padding:8px 12px;font-size:.88rem;overflow-wrap:anywhere}/* حقول الحاسبة بأعمدة متساوية، وتقليل الحد الأدنى يمنع تجاوز العرض على الهاتف. */
+.calc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-block:14px}.calc-grid label{display:grid;gap:5px;font-size:.88rem;font-weight:650}.calc-grid input,.calc-grid select{width:100%;min-width:0}/* لون النتيجة يذكّر بأنها إسقاط حسابي؛ الخطأ فقط يستعمل الأحمر. */
+.calc-result{padding:12px 15px;border-radius:10px;background:var(--amber-wash);display:grid;gap:2px}.calc-result .kicker{color:var(--amber)}.calc-result strong{font-size:1.3rem;color:var(--amber);overflow-wrap:anywhere}.calc-result .error,.feedback.error{color:var(--red)}.calc-result span:last-child{font-size:.9rem;color:var(--sub)}
+/* شبكة الدروس والتمارين، ورسائل التحقق، وتفضيل اللغة، وروابط التنقّل المخصصة لقارئ الشاشة. */
+.lessons,.questions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{border:1px solid var(--rule);border-radius:12px;padding:14px;min-width:0}.mini h3{font-size:1.04rem;margin:4px 0 6px}.mini p{font-size:.94rem}.mini .sources{display:flex;flex-wrap:wrap;gap:4px 12px;margin-block-start:9px;font-size:.83rem}.mini details{margin-block-start:10px}/* تنسيق إدخال التدريب والتحقق؛ السماح بالالتفاف يحمي زر الإرسال على أصغر شاشة. */
+.mini .q-form{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}.q-form input{max-width:100%;width:140px}.q-form button{background:#e9f4ee;color:#134e3f;border-color:#cfe3d7;font-weight:700}.feedback{min-height:1.45em;font-weight:650;color:var(--teal)}
+/* ضبط خاتمة الصفحة وعناصر الإتاحة دون إخفائها من شجرة قارئ الشاشة. */
+.settings .sec{margin:0}footer{padding:0 0 24px;font-size:.83rem}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}.skip:focus{position:absolute;inset-block-start:0;inset-inline-start:8px;background:#fff;padding:10px;z-index:2}
+/* تخفيف كثافة الحاسبة على الشاشات المتوسطة من خمسة أعمدة إلى ثلاثة. */
+@media(max-width:850px){.calc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.read-block{padding-inline:9px}.hero{gap:15px}.top nav{gap:12px}}
+/* على الهاتف نرص المقياسين والبطاقات رأسيًا؛ الحاسبة عمودان حتى تظل الحقول قابلة للمس والقراءة. */
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.top nav{display:none}.hero{grid-template-columns:1fr;gap:12px;padding:17px 0}.hero-fact{padding:10px 13px}.hero-fact strong{font-size:1.17rem}.sec{align-items:flex-start;flex-direction:column}.readout,.charts,.lessons,.questions,.data-rows{grid-template-columns:1fr}.charts{gap:8px}.slider-row{gap:6px}.slider-row button{padding-inline:5px;font-size:.73rem;max-width:76px}.jump-row{flex-wrap:wrap}.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-grid label:first-child{grid-column:1/-1}.plot .axis{font-size:14px}.top-inner{min-height:58px}}
+/* ترتيب السنوات وأزرار المنزلق من اليسار لليمين في اللغتين. نمد حساب الشريحة على الفراغ عند إخفاء النموذج. */
+.slider-row{direction:ltr}.readout:has(.model-read[hidden]){grid-template-columns:.6fr 2.4fr}.actual-row.picked{border-inline-start:3px solid #5b9a82;padding-inline-start:6px}.settings select{min-width:125px}
+/* وضع بطاقة السنة والتوقّع جنبًا إلى جنب على الهاتف، والبيانات المنشورة في صف كامل. */
+@media(max-width:650px){.readout,.readout:has(.model-read[hidden]){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.readout .read-block:nth-child(1){grid-column:1}.readout .model-read{grid-column:2;grid-row:1}.readout .read-block:nth-child(2){grid-column:1/-1}.readout:has(.model-read[hidden]) .read-block:nth-child(1){grid-column:1/-1}}
+/* مقارنة الفترات: الشريط يعبّر عن سنوات لكل تضاعف، وعلامة Amber توضّح حد السنتين المرجعي. */
+.era{background:#f9f8f5;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-block-end:12px}.era .sec{margin-block-end:10px}.era .sec h3{font-size:1.2rem}.era .sec p{font-size:.9rem}.era-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block-end:9px}/* كل بطاقة تعرض الفترة والعينة والفترة الناتجة نصيًا فوق الرسم التوضيحي. */
+.era-card{background:white;display:grid;gap:4px}.era-card strong{font-size:1.44rem;color:var(--teal);line-height:1.2}.era-card strong span{font-size:.84rem;font-weight:600;color:var(--sub)}.era-card p,.era-card small{color:var(--sub);font-size:.78rem}/* عرض الشريط نسبة إلى حد موحّد للمقارنة؛ علامة السنتين في الموضع نفسه في كل بطاقة. */
+.fit-track{position:relative;background:#e9ede9;border-radius:6px;height:9px;margin-block-start:6px}.fit-bar{height:100%;border-radius:6px;background:#579580}.fit-track i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#8c5922}.era-method{margin-block-start:5px}
+/* الفترات تحت بعضها على الهاتف حتى لا تزاحم طريقة الحساب والقيم. */
+@media(max-width:650px){.era{padding:10px}.era-results{grid-template-columns:1fr}}
